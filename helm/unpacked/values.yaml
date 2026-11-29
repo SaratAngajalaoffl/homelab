@@ -5,9 +5,9 @@ namespace: homelab-unpacked
 # (noop@internal), so there is nothing to back up and no pull secret.
 redirect:
   target: https://www.youtube.com/@UnpackedByMugiwara
-  # 302 so browsers don't cache it forever if the domain is ever reused;
-  # flip to true for a 301.
-  permanent: false
+  # 301: browsers cache it indefinitely, so reusing the domain later means
+  # visitors' caches keep sending them to YouTube.
+  permanent: true
 
 domain: unpackedbymugiwara.com
 # Hosts on the Let's Encrypt certificate (HTTP-01 can't issue wildcards).

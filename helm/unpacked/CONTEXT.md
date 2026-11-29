@@ -1,7 +1,7 @@
 # unpacked — domain redirect
 
 The Unpacked by Mugiwara website was retired on 2026-11-29. `unpackedbymugiwara.com`, `www.` and
-any other subdomain (public DNS is a wildcard) now redirect (302) to
+any other subdomain (public DNS is a wildcard) now redirect (301) to
 https://www.youtube.com/@UnpackedByMugiwara. Traefik answers the redirect itself via
 `noop@internal`, so there is no Deployment, image, pull secret or PVC.
 
