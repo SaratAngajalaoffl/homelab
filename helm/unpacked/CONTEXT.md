@@ -1,48 +1,15 @@
-# unpacked — manual bootstrap
+# unpacked — domain redirect
 
-Website for the Unpacked by Mugiwara YouTube channel, served at
-`unpackedbymugiwara.com` (`www.` 301s to the apex). Source, Dockerfile and CI live in the
-private `SaratAngajalaoffl/unpacked-by-mugiwara-web` repo; this chart only deploys the image.
+The Unpacked by Mugiwara website was retired on 2026-11-29. `unpackedbymugiwara.com`, `www.` and
+any other subdomain (public DNS is a wildcard) now redirect (302) to
+https://www.youtube.com/@UnpackedByMugiwara. Traefik answers the redirect itself via
+`noop@internal`, so there is no Deployment, image, pull secret or PVC.
 
-## 1. GHCR pull secret
-
-**Done 2026-11-17** — `templates/sealed-ghcr-pull-secret.yaml` exists. Redo these steps if the
-PAT is rotated or expires.
-
-The image package is **private**, so the Deployment references an `imagePullSecret` named
-`ghcr-pull`. Until it exists the pod sits in `ImagePullBackOff`.
-
-1. Create a **classic PAT** scoped to `read:packages` only (github.com/settings/tokens). Reusing
-   the jeeva PAT is fine if it's already `read:packages`-only.
-2. ```bash
-   KUBECONFIG=~/.kube/k3s-homelab.yaml kubectl create secret docker-registry ghcr-pull \
-     -n homelab-unpacked --dry-run=client -o json \
-     --docker-server=ghcr.io --docker-username=<your-gh-username> --docker-password=<the-PAT> \
-     > /tmp/ghcr-pull.json
-   KUBECONFIG=~/.kube/k3s-homelab.yaml kubeseal \
-     --controller-namespace kube-system --controller-name sealed-secrets-controller \
-     --format yaml < /tmp/ghcr-pull.json > helm/unpacked/templates/sealed-ghcr-pull-secret.yaml
-   shred -u /tmp/ghcr-pull.json
-   ```
-3. Check the sealed file has `metadata.name: ghcr-pull`, `namespace: homelab-unpacked`, and
-   `type: kubernetes.io/dockerconfigjson` under `spec.template`. Commit, push — ArgoCD syncs it.
-
-## 2. Image pinning
-
-`values.yaml` pins `latest@sha256:<digest>`. To re-pin after a push to the site's `main`:
-
-```bash
-echo <the-PAT> | docker login ghcr.io -u <your-gh-username> --password-stdin
-docker buildx imagetools inspect ghcr.io/saratangajalaoffl/unpacked-by-mugiwara-web:latest \
-  --format '{{json .Manifest.Digest}}'
-# web.image.tag: "latest@sha256:<digest>"
-```
-
-Renovate has no GHCR credentials (no `hostRules`), so like jeeva it can't see this private
-image — after a push to the site's `main`, bump the tag/digest here by hand and `git push`.
-
-## 3. In-cluster DNS (already applied)
-
-The router blocks hairpin traffic, so cert-manager's HTTP-01 self-check for this domain needs the
-`unpackedbymugiwara.server` block in `helm/coredns-custom.yaml` (bootstrap-applied:
-`khl apply -f helm/coredns-custom.yaml`).
+- **TLS:** the Let's Encrypt cert (HTTP-01) covers only the apex and `www.` — HTTP-01 can't issue
+  wildcards. Other subdomains redirect fine over HTTP; over HTTPS they hit Traefik's default
+  self-signed cert first. Fixing that needs a DNS-01 issuer, which this repo doesn't have.
+- **In-cluster DNS:** keep the `unpackedbymugiwara.server` block in `helm/coredns-custom.yaml`;
+  cert-manager's HTTP-01 self-check still needs it to renew the cert (router blocks hairpin).
+- The site's source still lives in the private `SaratAngajalaoffl/unpacked-by-mugiwara-web` repo;
+  restoring it means reverting the commit that introduced this file's current contents (and
+  re-sealing the `ghcr-pull` secret if the PAT has expired).
