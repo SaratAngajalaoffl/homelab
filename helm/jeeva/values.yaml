@@ -72,7 +72,7 @@ mongo:
 timescaledb:
   image:
     repository: timescale/timescaledb
-    tag: "latest-pg16@sha256:5d7a2f9d9d593315368338aa6054fda37d7707b4a12a912e30dcb7523385e2b4"
+    tag: "latest-pg16@sha256:6f3411aa5a369291e3962b5cfc0d17eafb2da95d4f14ee15bdea09c570845f58"
   port: 5432
   # Secret must provide POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB.
   envSecretName: jeeva-db-secrets
