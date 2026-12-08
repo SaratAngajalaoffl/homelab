@@ -3,7 +3,7 @@ namespace: homelab-bifrost
 server:
   image:
     repository: maximhq/bifrost
-    tag: "latest@sha256:0aabbad1f76822d03071470fc1fdd05957392f5568080b74410f5a852123afc5"
+    tag: "latest@sha256:39bd5dd8eb9c827e23521d8814b7b620e68b6a85e5ba6c6f49f59180893870f5"
   port: 8080
   env:
     APP_PORT: "8080"
