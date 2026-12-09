@@ -40,7 +40,7 @@ mongo:
     # is untouched — mongo itself never ran with --auth, so there was
     # nothing in Mongo to preserve besides the trading data, which was
     # explicitly OK to drop for this migration.
-    tag: "9@sha256:f3ab7aaf2a3e69494655e418eb450569a0bb6a1a913c3dc624245a0000bfaf4b"
+    tag: "9@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad3c17b9df4ff"
   port: 27017
   # Single-node replica set — required for the change streams the engine
   # uses to react to config updates (same as docker-compose.yml's mongo
