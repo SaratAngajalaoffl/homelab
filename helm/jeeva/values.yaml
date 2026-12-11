@@ -40,7 +40,7 @@ mongo:
     # is untouched — mongo itself never ran with --auth, so there was
     # nothing in Mongo to preserve besides the trading data, which was
     # explicitly OK to drop for this migration.
-    tag: "9@sha256:0a914fea59146911ea5109112e93a7a2013d8f5c606aae12d86ad3c17b9df4ff"
+    tag: "9@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5"
   port: 27017
   # Single-node replica set — required for the change streams the engine
   # uses to react to config updates (same as docker-compose.yml's mongo
@@ -72,7 +72,7 @@ mongo:
 timescaledb:
   image:
     repository: timescale/timescaledb
-    tag: "latest-pg16@sha256:6f3411aa5a369291e3962b5cfc0d17eafb2da95d4f14ee15bdea09c570845f58"
+    tag: "latest-pg16@sha256:753531ae62fe50d3c9c0820b495521fac46652da6b6f21de634ab081114a8f7b"
   port: 5432
   # Secret must provide POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB.
   envSecretName: jeeva-db-secrets
