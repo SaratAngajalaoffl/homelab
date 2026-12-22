@@ -3,7 +3,7 @@ namespace: homelab-netbird
 server:
   image:
     repository: netbirdio/netbird-server
-    tag: "latest@sha256:6f387047683150c81cdff0800a1490faf8aa304ba014f1940515e0445baf346a"
+    tag: "latest@sha256:b23f76820c34ca604f2c940096dacae626b0a5237d02ede671eac1789a6ab736"
   port: 80
   args: ["--config", "/etc/netbird/config.yaml"]
   # hostPort 3478 can't support a RollingUpdate surge on a single node: the
@@ -33,7 +33,7 @@ server:
 dashboard:
   image:
     repository: netbirdio/dashboard
-    tag: "latest@sha256:4ffc76afda0c0d8cf4de9cea50a293b4760e139d59c43f8a8080920eea307bd1"
+    tag: "latest@sha256:ce099074c41c54e79bb60f46f34f711c588cabf42f8b56b3e10b5e8f38826319"
   port: 80
   envSecretName: netbird-dashboard-env
 
