@@ -9,7 +9,7 @@ server:
     # auto-sync, scale to 0, run `node dist/index.js doctor --fix
     # --non-interactive` in a one-off Job on the new image with the same three
     # PVCs and env, then re-enable auto-sync.
-    tag: "latest@sha256:65e229536a2698f0ab211c8a3d1c5c8e2685d19379d153e95f93ff76f22779cf"
+    tag: "latest@sha256:38464f4e1e145342bb937df81968ef6883ecd02e8db7acb71a1cbf0c00a4d791"
   port: 18789
   args: ["dist/index.js", "gateway", "--bind", "lan", "--port", "18789"]
   securityContext:
