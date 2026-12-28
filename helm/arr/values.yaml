@@ -7,7 +7,7 @@ namespace: homelab-arr
 # container in this pod, with no explicit network_mode needed.
 pod:
   gluetun:
-    image: qmcgaw/gluetun:latest@sha256:2af8d09b46f8b60437b67312a8509ab74d6a1afd71a460c896c19dc03208882d
+    image: qmcgaw/gluetun:latest@sha256:fe06c79ca651a94653a1d30b7e8043069de5d23bea41a7cf81173b59ccb79646
     env:
       # Kernel wireguard needs net.ipv4.conf.all.src_valid_mark=1, which is
       # not on this cluster's allowed pod-sysctl list (SysctlForbidden) and
@@ -34,7 +34,7 @@ pod:
       storageClassName: local-path
 
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest@sha256:9bcd82a33cb07a1e22b132f3cc68bb3ac999442da8bed17728d5cf1f4b3eb5af
+    image: lscr.io/linuxserver/qbittorrent:latest@sha256:5f60c84225b8798b5e5d80773b5f9788858062ae925984be76718bea912f32a7
     env:
       PUID: "1000"
       PGID: "1000"
@@ -70,7 +70,7 @@ pod:
       storageClassName: local-path
 
   radarr:
-    image: lscr.io/linuxserver/radarr:latest@sha256:70ac2568d013c5dbdd19c4d44096aa21bf6bd4f72df1c0acbb5a032074b3ca3d
+    image: lscr.io/linuxserver/radarr:latest@sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a
     env:
       PUID: "1000"
       PGID: "1000"
