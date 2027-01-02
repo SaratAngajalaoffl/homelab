@@ -7,7 +7,7 @@ namespace: homelab-arr
 # container in this pod, with no explicit network_mode needed.
 pod:
   gluetun:
-    image: qmcgaw/gluetun:latest@sha256:663048f4e4d141ed513c218893966a73e63dcce6ea679f6bd633db28e05faa2f
+    image: qmcgaw/gluetun:latest@sha256:61aee326f840724bd208744708612155f286e568a21d662ee35188f7c9a4ecc4
     env:
       # Kernel wireguard needs net.ipv4.conf.all.src_valid_mark=1, which is
       # not on this cluster's allowed pod-sysctl list (SysctlForbidden) and
