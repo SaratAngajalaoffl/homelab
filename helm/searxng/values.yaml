@@ -3,7 +3,7 @@ namespace: homelab-searxng
 server:
   image:
     repository: searxng/searxng
-    tag: "latest@sha256:2ed146987413cda5e82eda3406d5d4e037a5adb2b7b8ab6d43a116761412c3b1"
+    tag: "latest@sha256:2ed53e31db80ec5bcf0de2147a52bd82b7415aa497a882e71ef04e8703394e52"
   port: 8080
   env:
     SEARXNG_BASE_URL: https://websearch.smugiwara.com/
