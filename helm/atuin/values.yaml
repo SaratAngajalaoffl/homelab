@@ -29,7 +29,7 @@ server:
 db:
   image:
     repository: postgres
-    tag: "18@sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336"
+    tag: "18@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc"
   port: 5432
   # Secret must provide POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB.
   envSecretName: atuin-db-secrets
